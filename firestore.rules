@@ -1,0 +1,333 @@
+rules_version = '2';
+
+// ReparaTech PRO — proyecto Firebase EXCLUSIVO (no Lactia / fincapro-f9e82).
+// B1: perfiles — anti-escalación de rol / org.
+// B2: RBAC — owner / admin / worker en mutaciones destructivas y datos sensibles.
+// Portal público sin login: shares/{token}, b2b_portals/{token}, knowledge_articles (visibility public).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function profileExists() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/profiles/$(request.auth.uid));
+    }
+
+    function myOrg() {
+      return profileExists()
+        ? get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.get('organization_id', '')
+        : '';
+    }
+
+    function myRole() {
+      return get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.role;
+    }
+
+    function isOrgOwner() {
+      return profileExists() && myRole() == 'owner';
+    }
+
+    function isOrgAdmin() {
+      return profileExists() && myRole() in ['owner', 'admin'];
+    }
+
+    function isStaff() {
+      return profileExists() && myRole() in ['owner', 'admin', 'worker'];
+    }
+
+    function sameOrg(orgId) {
+      return profileExists() && orgId == myOrg();
+    }
+
+    function orgOnCreate() {
+      return request.resource.data.organization_id is string
+        && request.resource.data.organization_id.size() > 0;
+    }
+
+    function staffRead() {
+      return isStaff() && sameOrg(resource.data.organization_id);
+    }
+
+    function staffWrite() {
+      return isStaff()
+        && orgOnCreate()
+        && sameOrg(request.resource.data.organization_id);
+    }
+
+    function adminDelete() {
+      return isOrgAdmin() && sameOrg(resource.data.organization_id);
+    }
+
+    function portalClientPatchKeys() {
+      return ['approval_status', 'approval_decided_at', 'rejection_reason', 'status',
+              'delivered_confirmed_at', 'delivery_signer', 'closed_at',
+              'feedback_rating', 'feedback_comment', 'updated_at'];
+    }
+
+    function portalClientFieldsOnly() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(portalClientPatchKeys());
+    }
+
+    function portalOrderEligible() {
+      return resource.data.share_token is string
+        && resource.data.share_token.size() > 8
+        && (resource.data.status == 'esperando_aprobacion'
+            || resource.data.status == 'listo'
+            || resource.data.status == 'entregado');
+    }
+
+    // --- B1: profiles — anti-escalación ---
+
+    function profileSelfPatchKeys() {
+      return ['name', 'email', 'updated_at'];
+    }
+
+    function profileOwnerTeamPatchKeys() {
+      return ['name', 'role', 'updated_at'];
+    }
+
+    function profileBootstrapOwnerCreate() {
+      return request.resource.data.role == 'owner'
+        && request.resource.data.organization_id is string
+        && exists(/databases/$(database)/documents/organizations/$(request.resource.data.organization_id))
+        && get(/databases/$(database)/documents/organizations/$(request.resource.data.organization_id)).data.created_by_uid == request.auth.uid;
+    }
+
+    function profileInviteJoinCreate() {
+      return request.resource.data.role in ['admin', 'worker']
+        && request.resource.data.organization_id is string
+        && request.resource.data.email is string
+        && request.auth.token.email != null
+        && request.resource.data.email.lower() == request.auth.token.email.lower();
+    }
+
+    function profileOwnerOrgRepair() {
+      return request.auth.uid == uid
+        && resource.data.role == 'owner'
+        && request.resource.data.role == 'owner'
+        && request.resource.data.organization_id is string
+        && request.resource.data.organization_id != resource.data.organization_id
+        && exists(/databases/$(database)/documents/organizations/$(request.resource.data.organization_id))
+        && get(/databases/$(database)/documents/organizations/$(request.resource.data.organization_id)).data.created_by_uid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['organization_id', 'updated_at']);
+    }
+
+    function profileOwnerTeamUpdate() {
+      return isOrgOwner()
+        && sameOrg(resource.data.organization_id)
+        && request.auth.uid != uid
+        && request.resource.data.organization_id == resource.data.organization_id
+        && request.resource.data.role in ['admin', 'worker']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(profileOwnerTeamPatchKeys());
+    }
+
+    match /profiles/{uid} {
+      allow read: if signedIn() && (
+        request.auth.uid == uid
+        || (sameOrg(resource.data.organization_id) && isOrgAdmin())
+      );
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && (profileBootstrapOwnerCreate() || profileInviteJoinCreate());
+      allow update: if signedIn() && (
+        (request.auth.uid == uid
+          && request.resource.data.organization_id == resource.data.organization_id
+          && request.resource.data.role == resource.data.role
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(profileSelfPatchKeys()))
+        || profileOwnerOrgRepair()
+        || profileOwnerTeamUpdate()
+      );
+      allow delete: if signedIn() && (
+        request.auth.uid == uid
+        || (isOrgOwner() && sameOrg(resource.data.organization_id))
+      );
+    }
+
+    match /team_invites/{id} {
+      allow read: if signedIn() && (
+        (resource.data.email == request.auth.token.email)
+        || (sameOrg(resource.data.organization_id) && isOrgOwner())
+      );
+      allow create: if signedIn()
+        && isOrgOwner()
+        && request.resource.data.organization_id == myOrg()
+        && request.resource.data.created_by_uid == request.auth.uid
+        && request.resource.data.role in ['admin', 'worker']
+        && request.resource.data.status == 'pending';
+      allow update: if signedIn() && (
+        (resource.data.email == request.auth.token.email && request.resource.data.status == 'accepted')
+        || (sameOrg(resource.data.organization_id) && isOrgOwner())
+      );
+      allow delete: if signedIn() && sameOrg(resource.data.organization_id) && isOrgOwner();
+    }
+
+    match /organizations/{orgId} {
+      allow create: if signedIn()
+        && request.resource.data.created_by_uid == request.auth.uid;
+      allow read: if sameOrg(orgId)
+        || (signedIn() && resource.data.created_by_uid == request.auth.uid);
+      allow update: if sameOrg(orgId) && isOrgAdmin();
+      allow delete: if signedIn()
+        && isOrgOwner()
+        && orgId == myOrg()
+        && resource.data.created_by_uid == request.auth.uid;
+    }
+
+    match /customers/{id} {
+      allow read: if staffRead();
+      allow create, update: if staffWrite();
+      allow delete: if adminDelete();
+    }
+    match /devices/{id} {
+      allow read: if staffRead();
+      allow create, update: if staffWrite();
+      allow delete: if adminDelete();
+    }
+    match /repair_orders/{id} {
+      allow read: if staffRead();
+      allow create, update: if staffWrite();
+      allow delete: if adminDelete();
+      allow update: if !signedIn() && portalClientFieldsOnly() && portalOrderEligible();
+    }
+    match /order_events/{id} {
+      allow read: if staffRead();
+      allow create: if staffWrite();
+      allow update, delete: if false;
+    }
+    match /order_notes/{id} {
+      allow read: if staffRead();
+      allow create, update: if staffWrite();
+      allow delete: if adminDelete();
+    }
+    match /reception_checklists/{id} {
+      allow read: if staffRead();
+      allow create, update: if staffWrite();
+      allow delete: if adminDelete();
+    }
+    match /order_photos/{id} {
+      allow read: if staffRead();
+      allow create, update: if staffWrite();
+      allow delete: if adminDelete();
+    }
+    match /signatures/{id} {
+      allow read: if staffRead();
+      allow create, update: if staffWrite();
+      allow delete: if adminDelete();
+    }
+    match /order_payments/{id} {
+      allow read: if staffRead();
+      allow create, update: if staffWrite();
+      allow delete: if adminDelete();
+    }
+    match /cash_sessions/{id} {
+      allow read: if staffRead();
+      allow create, update: if staffWrite();
+      allow delete: if adminDelete();
+    }
+    match /cash_movements/{id} {
+      allow read: if staffRead();
+      allow create, update: if staffWrite();
+      allow delete: if adminDelete();
+    }
+    match /order_tasks/{id} {
+      allow read: if staffRead();
+      allow create, update: if staffWrite();
+      allow delete: if adminDelete();
+    }
+    match /inventory_sections/{id} {
+      allow read: if staffRead();
+      allow create, update: if staffWrite();
+      allow delete: if adminDelete();
+    }
+    match /inventory_parts/{id} {
+      allow read: if staffRead();
+      allow create, update: if staffWrite();
+      allow delete: if adminDelete();
+    }
+    match /order_part_requests/{id} {
+      allow read: if staffRead();
+      allow create, update: if staffWrite();
+      allow delete: if adminDelete();
+    }
+
+    match /workshop_branches/{id} {
+      allow read: if staffRead();
+      allow create, update: if staffWrite();
+      allow delete: if adminDelete();
+    }
+
+    match /corporate_accounts/{id} {
+      allow read: if staffRead();
+      allow create, update: if staffWrite();
+      allow delete: if adminDelete();
+    }
+
+    match /maintenance_contracts/{id} {
+      allow read: if staffRead();
+      allow create, update: if staffWrite();
+      allow delete: if adminDelete();
+    }
+
+    match /part_rmas/{id} {
+      allow read: if staffRead();
+      allow create, update: if staffWrite();
+      allow delete: if adminDelete();
+    }
+
+    match /purchase_orders/{id} {
+      allow read: if staffRead();
+      allow create, update: if staffWrite();
+      allow delete: if adminDelete();
+    }
+
+    match /purchase_order_lines/{id} {
+      allow read: if staffRead();
+      allow create, update: if staffWrite();
+      allow delete: if adminDelete();
+    }
+
+    match /knowledge_articles/{id} {
+      allow read: if resource.data.visibility == 'public'
+        || staffRead();
+      allow create, update: if staffWrite();
+      allow delete: if adminDelete();
+    }
+
+    match /shares/{token} {
+      allow get: if true;
+      allow create: if staffWrite();
+      allow update: if (signedIn() && staffRead())
+        || request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['approval_status', 'approval_decided_at', 'rejection_reason', 'status',
+                       'delivered_confirmed_at', 'delivery_signer', 'closed_at',
+                       'feedback_rating', 'feedback_comment', 'updated_at',
+                       'portal_opened_at', 'portal_last_opened_at',
+                       'portal_approved_at', 'portal_rejected_at',
+                       'entered_diagnosis_at', 'entered_approval_at', 'entered_parts_at',
+                       'entered_repair_at', 'entered_ready_at']);
+      allow delete: if adminDelete();
+    }
+
+    match /shares/{token}/messages/{msgId} {
+      allow read: if true;
+      allow create: if request.resource.data.sender in ['shop', 'client']
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 2000;
+      allow update, delete: if false;
+    }
+
+    match /b2b_portals/{token} {
+      allow get: if true;
+      allow create, update: if signedIn()
+        && staffWrite()
+        && request.resource.data.portal_token == token;
+      allow delete: if adminDelete();
+      allow list: if false;
+    }
+  }
+}

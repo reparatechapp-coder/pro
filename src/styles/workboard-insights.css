@@ -1,0 +1,362 @@
+/* Tablero — bloqueos + alertas + envejecimiento (panel compacto) */
+.wb-insights {
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+/* Cabecera en una fila */
+.wb-insights__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #e2e8f0;
+  background: linear-gradient(168deg, #fff 0%, #f8fafc 100%);
+}
+
+.wb-insights__head-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wb-insights__head-bar {
+  width: 3px;
+  height: 28px;
+  border-radius: 2px;
+  background: #4f46e5;
+  flex-shrink: 0;
+}
+
+.wb-insights__eyebrow {
+  margin: 0;
+  line-height: 1.2;
+}
+
+.wb-insights__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.wb-insights__head-kpis {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.wb-insights__kpi {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: linear-gradient(168deg, #eef2ff 0%, #e0e7ff 100%);
+  text-align: center;
+  min-width: 72px;
+}
+
+.wb-insights__kpi-val {
+  display: block;
+  font-size: 13px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: #312e81;
+  line-height: 1.1;
+}
+
+.wb-insights__kpi-lbl {
+  display: block;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6366f1;
+  margin-top: 1px;
+}
+
+/* Bloqueos — 4 columnas compactas */
+.wb-insights__blockers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+@media (min-width: 768px) {
+  .wb-insights__blockers {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.wb-insights__blocker {
+  position: relative;
+  padding: 8px 10px 9px;
+  background: #fff;
+  min-height: 0;
+}
+
+.wb-insights__blocker::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--wb-accent, #cbd5e1);
+}
+
+.wb-insights__blocker--amber { --wb-accent: #f59e0b; }
+.wb-insights__blocker--orange { --wb-accent: #ea580c; }
+.wb-insights__blocker--rose { --wb-accent: #e11d48; }
+.wb-insights__blocker--emerald { --wb-accent: #059669; }
+.wb-insights__blocker--sky { --wb-accent: #0284c7; }
+
+.wb-insights__blocker--has {
+  background: linear-gradient(
+    168deg,
+    #fff 0%,
+    color-mix(in srgb, var(--wb-accent) 5%, #f8fafc) 100%
+  );
+}
+
+.wb-insights__blocker-label {
+  margin: 0;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--wb-accent, #64748b);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wb-insights__blocker-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.wb-insights__blocker-num {
+  font-size: 20px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: #0f172a;
+  line-height: 1;
+}
+
+.wb-insights__blocker-unit {
+  font-size: 10px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.wb-insights__blocker-dot {
+  color: #cbd5e1;
+  font-weight: 700;
+}
+
+.wb-insights__blocker-money {
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #334155;
+}
+
+/* Alertas — una línea */
+.wb-insights__alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.wb-insights__alert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 12px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #64748b;
+}
+
+.wb-insights__alert strong {
+  font-weight: 800;
+}
+
+.wb-insights__alert-ico {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.wb-insights__alert--csat {
+  background: #faf5ff;
+  color: #6b7280;
+}
+
+.wb-insights__alert--csat .wb-insights__alert-ico {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.wb-insights__alert--csat strong {
+  color: #5b21b6;
+}
+
+.wb-insights__alert--maint {
+  background: #f0fdfa;
+  color: #6b7280;
+}
+
+.wb-insights__alert--maint .wb-insights__alert-ico {
+  background: #ccfbf1;
+  color: #0f766e;
+}
+
+.wb-insights__alert--maint strong {
+  color: #115e59;
+}
+
+/* Pie — envejecimiento pipeline */
+.wb-insights__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0;
+  background: #f8fafc;
+}
+
+.wb-insights__foot-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  padding: 8px 12px;
+  min-width: 120px;
+  border-right: 1px solid #e2e8f0;
+  background: linear-gradient(168deg, #f1f5f9 0%, #e8ecf4 100%);
+}
+
+.wb-insights__foot-title {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #312e81;
+}
+
+.wb-insights__foot-meta {
+  font-size: 10px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.wb-insights__aging-track {
+  flex: 1 1 200px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-width: 0;
+}
+
+.wb-insights__aging {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 8px 10px;
+  border-right: 1px solid #e2e8f0;
+  background: #fff;
+}
+
+.wb-insights__aging:last-child {
+  border-right: none;
+}
+
+.wb-insights__aging--emerald {
+  background: linear-gradient(168deg, #fff 0%, #ecfdf5 100%);
+}
+
+.wb-insights__aging--amber {
+  background: linear-gradient(168deg, #fff 0%, #fffbeb 100%);
+}
+
+.wb-insights__aging--rose {
+  background: linear-gradient(168deg, #fff 0%, #fff1f2 100%);
+}
+
+.wb-insights__aging-lbl {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.wb-insights__aging-num {
+  font-size: 18px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: #0f172a;
+}
+
+.wb-insights__aging--emerald .wb-insights__aging-num { color: #047857; }
+.wb-insights__aging--amber .wb-insights__aging-num { color: #b45309; }
+.wb-insights__aging--rose .wb-insights__aging-num { color: #be123c; }
+
+.wb-insights__aging-val {
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #94a3b8;
+}
+
+@media (max-width: 640px) {
+  .wb-insights__foot {
+    flex-direction: column;
+  }
+
+  .wb-insights__foot-label {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border-right: none;
+    border-bottom: 1px solid #e2e8f0;
+    min-width: 0;
+  }
+
+  .wb-insights__aging-track {
+    grid-template-columns: 1fr;
+  }
+
+  .wb-insights__aging {
+    border-right: none;
+    border-bottom: 1px solid #e2e8f0;
+    justify-content: space-between;
+  }
+
+  .wb-insights__aging:last-child {
+    border-bottom: none;
+  }
+}

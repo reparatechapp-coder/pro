@@ -1,0 +1,375 @@
+/* Móvil — cabecera oscura + barra de tabs (diseño APK preferido) */
+
+/* Visibilidad móvil — media query + clase en <html> (inline script + initMobileShell) */
+@media (max-width: 1023px) {
+  .cc-shell-desktop,
+  .cc-header-band {
+    display: none !important;
+  }
+
+  .cc-shell-mobile,
+  .mob-chrome {
+    display: block !important;
+  }
+
+  .cc-sidebar,
+  .cc-scrim {
+    display: none !important;
+  }
+
+  .cc-root .cc-body {
+    flex-direction: column;
+  }
+
+  .cc-root .cc-main-col {
+    width: 100%;
+  }
+}
+
+html.rt-mobile-shell .cc-shell-desktop,
+html.rt-mobile-shell .cc-header-band {
+  display: none !important;
+}
+
+html.rt-mobile-shell .cc-shell-mobile,
+html.rt-mobile-shell .mob-chrome {
+  display: block !important;
+}
+
+html.rt-mobile-shell .cc-sidebar,
+html.rt-mobile-shell .cc-scrim {
+  display: none !important;
+}
+
+html.rt-native .cc-shell-desktop,
+html.rt-native .cc-header-band {
+  display: none !important;
+}
+
+html.rt-native .cc-shell-mobile,
+html.rt-native .mob-chrome {
+  display: block !important;
+}
+
+html.rt-native .cc-sidebar,
+html.rt-native .cc-scrim {
+  display: none !important;
+}
+
+.mob-chrome {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  flex-shrink: 0;
+}
+
+/* Barra superior — imagen premium (header-bg.css) */
+.mob-chrome__top {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  padding-top: calc(10px + var(--rt-safe-top, env(safe-area-inset-top, 0px)));
+  min-height: calc(52px + var(--rt-safe-top, env(safe-area-inset-top, 0px)));
+  overflow: hidden;
+}
+
+.mob-chrome__top::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 15% 20%, rgba(167, 139, 250, 0.38) 0%, transparent 58%),
+    radial-gradient(ellipse 55% 45% at 88% 12%, rgba(125, 211, 252, 0.28) 0%, transparent 52%),
+    radial-gradient(ellipse 50% 40% at 72% 88%, rgba(244, 114, 182, 0.16) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 35% at 42% 55%, rgba(129, 140, 248, 0.32) 0%, transparent 55%);
+  opacity: 0.82;
+}
+
+.mob-chrome__top::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 95% 85% at 50% 35%, black 15%, transparent 82%);
+}
+
+html.rt-native .mob-chrome__top {
+  padding-top: calc(10px + max(28px, var(--rt-safe-top, 0px)));
+  min-height: calc(48px + max(28px, var(--rt-safe-top, 0px)));
+}
+
+.mob-chrome__brand,
+.mob-chrome__top-right,
+.mob-chrome__actions {
+  position: relative;
+  z-index: 1;
+}
+
+.mob-chrome__brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.mob-chrome__logo {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  line-height: 0;
+}
+
+.mob-chrome__top-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  justify-self: end;
+}
+
+/* Usuario — pastilla compacta (no compite en el centro con el logo) */
+.mob-chrome__user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 108px;
+  padding: 3px 8px 3px 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+  backdrop-filter: blur(6px);
+}
+
+.mob-chrome__user-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 800;
+  color: #e0e7ff;
+  background: linear-gradient(145deg, rgba(99, 102, 241, 0.55) 0%, rgba(67, 56, 202, 0.75) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.mob-chrome__user-role {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.mob-chrome__user-role--owner {
+  background: linear-gradient(165deg, #34d399 0%, #10b981 100%);
+  color: #052e16;
+}
+
+.mob-chrome__user-role--admin {
+  background: linear-gradient(165deg, #a5b4fc 0%, #818cf8 100%);
+  color: #1e1b4b;
+}
+
+.mob-chrome__user-role--worker {
+  background: rgba(255, 255, 255, 0.18);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+/* logo4.png — 28px alto; escala ancho dentro de su columna sin solapar */
+.mob-chrome__logo.rt-brand--on-dark {
+  width: 100%;
+  max-width: 100%;
+}
+
+.mob-chrome__logo.rt-brand--on-dark .rt-brand__img {
+  display: block;
+  height: 28px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  max-height: 28px !important;
+  margin: 0;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.mob-chrome__actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.mob-chrome__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.mob-chrome__icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.mob-chrome__icon-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.mob-chrome__exit {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 150ms ease;
+  white-space: nowrap;
+}
+
+@media (min-width: 400px) {
+  .mob-chrome__user-pill {
+    max-width: 124px;
+  }
+}
+
+.mob-chrome__exit:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Franja de navegación — gris claro (como APK anterior) */
+.mob-chrome__nav {
+  background: #f3f4f8;
+  border-bottom: 1px solid #e2e5ec;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+html.dark .mob-chrome__nav {
+  background: #111827;
+  border-bottom-color: #334155;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.mob-chrome__nav-scroll {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  padding-left: max(12px, var(--rt-safe-left, 0px));
+  padding-right: max(12px, var(--rt-safe-right, 0px));
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.mob-chrome__nav-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* CTA + Nueva — morado sólido */
+.mob-chrome__new {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  height: 34px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(165deg, #6366f1 0%, #4f46e5 48%, #4338ca 100%);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 2px 8px rgba(67, 56, 202, 0.35);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.mob-chrome__new svg {
+  width: 14px;
+  height: 14px;
+}
+
+.mob-chrome__new:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 4px 14px rgba(99, 102, 241, 0.42);
+  transform: translateY(-1px);
+}
+
+.mob-chrome__new--on {
+  outline: 2px solid rgba(255, 255, 255, 0.55);
+  outline-offset: 1px;
+}
+
+/* Tabs — texto plano */
+.mob-chrome__tab {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 150ms ease, background 150ms ease;
+}
+
+.mob-chrome__tab:hover {
+  color: #312e81;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.mob-chrome__tab--on {
+  color: #312e81;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 1px 3px rgba(79, 70, 229, 0.12);
+}
+
+html.dark .mob-chrome__tab {
+  color: #94a3b8;
+}
+
+html.dark .mob-chrome__tab:hover,
+html.dark .mob-chrome__tab--on {
+  color: #e0e7ff;
+  background: rgba(99, 102, 241, 0.15);
+}
+

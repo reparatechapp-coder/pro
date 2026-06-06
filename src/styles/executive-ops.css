@@ -1,0 +1,281 @@
+/* Panel ejecutivo — SLA + eficiencia técnica (compacto) */
+.exec-ops {
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.exec-ops__group--sep {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+html.dark .exec-ops__group--sep {
+  border-bottom-color: #334155;
+}
+
+.exec-ops__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 7px 12px;
+  background: linear-gradient(168deg, #f8fafc 0%, #f1f5f9 100%);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+html.dark .exec-ops__head {
+  background: linear-gradient(168deg, #1e293b 0%, #0f172a 100%);
+  border-bottom-color: #334155;
+}
+
+.exec-ops__head-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.exec-ops__head-bar {
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.exec-ops__head-bar--sla {
+  background: #e11d48;
+}
+
+.exec-ops__head-bar--tech {
+  background: #4f46e5;
+}
+
+.exec-ops__title {
+  margin: 0;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+html.dark .exec-ops__title {
+  color: #94a3b8;
+}
+
+.exec-ops__meta {
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.exec-ops__meta--ok {
+  color: #047857;
+}
+
+.exec-ops__meta--warn {
+  color: #be123c;
+}
+
+/* SLA */
+.exec-ops__sla-ok {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #047857;
+  background: linear-gradient(168deg, #ecfdf5 0%, #f0fdf4 100%);
+}
+
+.exec-ops__sla-ok-ico {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: #bbf7d0;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.exec-ops__sla-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: #e2e8f0;
+}
+
+html.dark .exec-ops__sla-list {
+  background: #334155;
+}
+
+.exec-ops__sla-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 6px 12px;
+  background: #fff;
+  font-size: 11px;
+}
+
+html.dark .exec-ops__sla-row {
+  background: #0f1626;
+}
+
+@media (min-width: 640px) {
+  .exec-ops__sla-row {
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+  }
+}
+
+.exec-ops__sla-order {
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  color: #4f46e5;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.exec-ops__sla-order:hover {
+  text-decoration: underline;
+}
+
+.exec-ops__sla-order--static {
+  cursor: default;
+}
+
+.exec-ops__sla-order--static:hover {
+  text-decoration: none;
+}
+
+.exec-ops__sla-detail {
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.exec-ops__sla-badge {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #be123c;
+  background: #ffe4e6;
+  border: 1px solid #fecdd3;
+  white-space: nowrap;
+}
+
+/* Tabla técnicos */
+.exec-ops__table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.exec-ops__table {
+  width: 100%;
+  min-width: 420px;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.exec-ops__table thead {
+  background: #f8fafc;
+}
+
+html.dark .exec-ops__table thead {
+  background: #1a2332;
+}
+
+.exec-ops__table th {
+  padding: 5px 10px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+html.dark .exec-ops__table th {
+  border-bottom-color: #334155;
+  color: #94a3b8;
+}
+
+.exec-ops__table th:not(:first-child) {
+  text-align: right;
+}
+
+.exec-ops__table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  vertical-align: middle;
+}
+
+html.dark .exec-ops__table td {
+  border-bottom-color: #1e293b;
+  color: #cbd5e1;
+}
+
+.exec-ops__table td:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.exec-ops__table tbody tr:hover td {
+  background: #f8fafc;
+}
+
+html.dark .exec-ops__table tbody tr:hover td {
+  background: #1a2332;
+}
+
+.exec-ops__table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.exec-ops__tech-name {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+html.dark .exec-ops__tech-name {
+  color: #f1f5f9;
+}
+
+.exec-ops__sla-out--bad {
+  font-weight: 800;
+  color: #be123c;
+}
+
+.exec-ops__sla-out--ok {
+  color: #94a3b8;
+}
+
+.exec-ops__empty {
+  padding: 10px 12px;
+  text-align: center;
+  font-size: 11px;
+  color: #64748b;
+  background: #fff;
+}
+
+html.dark .exec-ops__empty {
+  background: #0f1626;
+  color: #94a3b8;
+}

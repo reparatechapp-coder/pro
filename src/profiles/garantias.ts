@@ -1,0 +1,92 @@
+import type { BusinessProfile } from './types';
+
+export const garantiasProfile: BusinessProfile = {
+  id: 'garantias',
+  name: 'Garantías y devoluciones',
+  icon: '📦',
+  tagline: 'Tiendas y postventa',
+  assetNoun: 'producto',
+  assetNounPlural: 'productos',
+  catalogMode: 'profile',
+  // Sin marcas predefinidas: el producto puede ser de cualquier marca (texto libre).
+  faults: [
+    { id: 'defecto', label: 'Defecto de fábrica', declaredFault: 'Defecto de fábrica', repairWork: 'Verificación de garantía del fabricante' },
+    { id: 'no-funciona', label: 'No funciona', declaredFault: 'El producto no funciona', repairWork: 'Prueba funcional y diagnóstico' },
+    { id: 'transporte', label: 'Daño en transporte', declaredFault: 'Llegó dañado / daño en transporte', repairWork: 'Evaluación de daño y trámite' },
+    { id: 'incompleto', label: 'Producto incompleto', declaredFault: 'Faltan piezas o accesorios', repairWork: 'Verificación de contenido' },
+    { id: 'cambio', label: 'Cambio de referencia', declaredFault: 'Solicita cambio de referencia', repairWork: 'Evaluación de cambio' },
+    { id: 'retracto', label: 'Retracto / arrepentimiento', declaredFault: 'Derecho de retracto (arrepentimiento)', repairWork: 'Trámite de devolución de dinero' },
+    { id: 'no-enciende', label: 'No enciende', declaredFault: 'No enciende', repairWork: 'Prueba de encendido' },
+  ],
+  fields: [
+    { key: 'brand', label: 'Marca', type: 'text', group: 'Producto' },
+    { key: 'model', label: 'Producto', type: 'text', group: 'Producto' },
+    { key: 'serial', label: 'Número de serie / SKU', type: 'text', group: 'Identidad' },
+    { key: 'invoice', label: 'N° factura', type: 'text', required: true, group: 'Compra' },
+    { key: 'purchaseDate', label: 'Fecha de compra', type: 'date', group: 'Compra' },
+    { key: 'reason', label: 'Motivo', type: 'select', options: ['Defecto de fábrica', 'Daño en transporte', 'No funciona', 'Cambio', 'Arrepentimiento'], group: 'Reclamo' },
+  ],
+  statusFlow: [
+    {
+      id: 'recepcion_incompleta',
+      label: 'Caso incompleto',
+      clientLabel: 'En revisión inicial',
+      cls: 'bg-amber-100 text-amber-800',
+    },
+    { id: 'recepcion', label: 'Recibido', clientLabel: 'Recibido', cls: 'bg-slate-100 text-slate-700' },
+    { id: 'diagnostico', label: 'En revisión', clientLabel: 'En revisión', cls: 'bg-sky-100 text-sky-700' },
+    { id: 'esperando_aprobacion', label: 'Esperando decisión', clientLabel: 'En evaluación', cls: 'bg-amber-100 text-amber-700' },
+    { id: 'en_reparacion', label: 'Aprobado', clientLabel: 'Aprobado', cls: 'bg-emerald-100 text-emerald-700' },
+    { id: 'control_calidad', label: 'Reemplazado', clientLabel: 'Reemplazado', cls: 'bg-violet-100 text-violet-700' },
+    { id: 'listo', label: 'Listo', clientLabel: 'Listo para entrega', cls: 'bg-emerald-100 text-emerald-700' },
+    { id: 'entregado', label: 'Cerrado', clientLabel: 'Resuelto', cls: 'bg-gray-200 text-gray-700' },
+  ],
+  photoSet: [
+    { key: 'front', label: 'Producto', required: true },
+    { key: 'imei', label: 'Etiqueta / serie', required: true },
+    { key: 'damage', label: 'Defecto reportado', required: true },
+    { key: 'accessory', label: 'Empaque / factura' },
+  ],
+  components: [
+    { id: 'defecto_fabrica', label: 'Defecto de fábrica' },
+    { id: 'dano_fisico', label: 'Daño físico' },
+    { id: 'no_enciende', label: 'No enciende' },
+    { id: 'incompleto', label: 'Producto incompleto' },
+    { id: 'uso_indebido', label: 'Uso indebido' },
+  ],
+  serviceTemplates: [
+    { id: 'defecto', label: 'Garantía de fábrica', icon: '🏭', declaredFault: 'Defecto de fábrica', repairWork: 'Verificación de garantía y trámite con el fabricante' },
+    { id: 'cambio', label: 'Cambio de producto', icon: '🔁', declaredFault: 'Solicita cambio de referencia', repairWork: 'Evaluación y cambio por producto equivalente' },
+    { id: 'reembolso', label: 'Reembolso / devolución', icon: '💵', declaredFault: 'Derecho de retracto / devolución', repairWork: 'Trámite de devolución de dinero' },
+    { id: 'reparacion', label: 'Reparación en garantía', icon: '🛠️', declaredFault: 'Producto con falla en garantía', repairWork: 'Reparación cubierta por garantía' },
+    { id: 'transporte', label: 'Daño en transporte', icon: '📦', declaredFault: 'Llegó dañado en el transporte', repairWork: 'Evaluación de daño y reposición' },
+    { id: 'incompleto', label: 'Producto incompleto', icon: '🧩', declaredFault: 'Faltan piezas o accesorios', repairWork: 'Verificación de contenido y reposición de faltantes' },
+  ],
+  intakeChecklist: {
+    conditions: [
+      { label: 'Empaque', options: ['Completo', 'Abierto', 'Dañado', 'Sin empaque'] },
+      { label: 'Estado físico', options: ['Nuevo', 'Usado', 'Dañado'] },
+      { label: 'Accesorios', options: ['Completos', 'Incompletos'] },
+    ],
+    checks: [
+      { label: 'Enciende / funciona' },
+      { label: 'Factura presente' },
+      { label: 'Sellos intactos' },
+      { label: 'Todos los accesorios' },
+    ],
+  },
+  terms: { order: 'caso', diagnosis: 'revisión', budget: 'resolución', technician: 'responsable' },
+  finance: {
+    posTitle: 'Resolución del caso',
+    partsLabel: 'Concepto',
+    laborLabel: 'Gasto / ajuste',
+    collectLabel: 'Registrar movimiento',
+    showLiveMargin: false,
+    paymentMethods: [
+      { id: 'efectivo', label: 'Efectivo' },
+      { id: 'transferencia', label: 'Reembolso transferencia' },
+      { id: 'nequi', label: 'Nequi' },
+    ],
+    defaultCommissionPercent: 0,
+  },
+};

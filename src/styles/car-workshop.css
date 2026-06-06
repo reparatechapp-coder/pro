@@ -1,0 +1,308 @@
+/* Carros V1 — modo rápido + diagnóstico de falla + prueba de ruta QC */
+
+.car-dx__mode {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.car-dx__mode-btn {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  color: #334155;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.car-dx__mode-btn:hover:not(:disabled) {
+  border-color: #94a3b8;
+  background: #f8fafc;
+}
+
+.car-dx__mode-btn--on {
+  border-color: #334155;
+  background: linear-gradient(168deg, #f8fafc 0%, #e2e8f0 100%);
+  color: #0f172a;
+}
+
+.car-dx__mode-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.car-dx__block {
+  padding: 16px !important;
+}
+
+.car-dx__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.car-dx__eyebrow {
+  margin: 0;
+}
+
+.car-dx__title {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.car-dx__hint {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+.car-dx__count {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.car-dx__templates {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+}
+
+.car-dx__tpl {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  cursor: pointer;
+}
+
+.car-dx__tpl:hover:not(:disabled) {
+  border-color: #94a3b8;
+  background: #f8fafc;
+}
+
+.car-dx__tpl--on {
+  border-color: #334155;
+  background: linear-gradient(168deg, #f8fafc 0%, #e2e8f0 100%);
+}
+
+.car-dx__tpl:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.car-dx__tpl-ico {
+  font-size: 20px;
+}
+
+.car-dx__tpl-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.car-dx__tpl-body strong {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.car-dx__tpl-body span:last-child {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.car-dx__symptoms {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+}
+
+.car-dx__sym {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  color: #334155;
+  cursor: pointer;
+}
+
+.car-dx__sym--on {
+  border-color: #334155;
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.car-dx__sym:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.car-dx__checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.car-dx__check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  cursor: pointer;
+}
+
+.car-dx__check-row input {
+  width: 16px;
+  height: 16px;
+  accent-color: #334155;
+}
+
+.car-dx__findings {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.car-dx__finding {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+}
+
+.car-dx__finding--on {
+  border-color: #334155;
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.car-dx__finding:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.car-qc {
+  padding: 16px !important;
+}
+
+.car-qc__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.car-qc__eyebrow {
+  margin: 0;
+}
+
+.car-qc__title {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.car-qc__badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+}
+
+.car-qc__hint {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+.car-qc__check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.car-qc__check input {
+  width: 16px;
+  height: 16px;
+  accent-color: #334155;
+}
+
+.car-qc__check--done {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+}
+
+.car-qc__stamp {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  color: #1d4ed8;
+}
+
+.prod-hero__alert--roadtest {
+  border-color: #93c5fd;
+  background: linear-gradient(168deg, #eff6ff 0%, #dbeafe 100%);
+}
+
+.prod-hero__alert--roadtest .prod-hero__alert-text {
+  color: #1e40af;
+}
+
+.prod-hero__alert--roadtest .prod-hero__alert-money {
+  color: #1d4ed8;
+}

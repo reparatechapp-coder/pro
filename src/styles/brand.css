@@ -1,0 +1,101 @@
+/* Logotipo — public/brand/logo4.png (login, app, portales) */
+
+.rt-brand {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+}
+
+.rt-brand__img {
+  display: block;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.rt-brand--on-dark .rt-brand__img {
+  filter: none;
+}
+
+.login-hero__brand {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.login-hero__brand.rt-brand--on-dark .rt-brand__img {
+  height: clamp(108px, 11vw, 128px) !important;
+  width: auto !important;
+  max-width: min(480px, 88%);
+  margin-inline: auto;
+  object-position: center center;
+}
+
+.login-card__brand-mobile .rt-brand {
+  justify-content: center;
+  width: 100%;
+}
+
+.login-card__brand-mobile .rt-brand--on-dark .rt-brand__img {
+  height: 68px !important;
+  width: auto !important;
+  max-width: min(92%, 420px);
+  margin-inline: auto;
+  object-position: center center;
+}
+
+.rt-app-brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.rt-app-brand__word {
+  display: block;
+  width: auto !important;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.rt-app-brand.rt-brand--on-dark .rt-app-brand__word {
+  filter: none;
+}
+
+.hdr-app-brand.rt-app-brand--header {
+  flex-shrink: 1;
+  max-width: min(200px, 42vw);
+}
+
+.hdr-app-brand .rt-app-brand__word {
+  height: 30px !important;
+  max-height: 30px;
+  max-width: min(200px, 40vw) !important;
+}
+
+/* Header unificado — alineación óptica vertical */
+.cc-header-band__brand .rt-app-brand__word {
+  height: 30px !important;
+  max-height: 30px;
+}
+
+@media (max-width: 767px) {
+  .hdr-app-brand.rt-app-brand--header {
+    max-width: min(200px, 52vw);
+  }
+
+  .hdr-app-brand .rt-app-brand__word {
+    height: 26px !important;
+    max-height: 26px;
+  }
+}
+
+.rt-app-brand--portal {
+  max-width: min(260px, 100%);
+}
+
+.rt-app-brand--portal .rt-app-brand__word {
+  height: 28px !important;
+  max-height: 28px;
+}

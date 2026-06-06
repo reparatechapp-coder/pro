@@ -1,0 +1,281 @@
+/* Bicicletas V1 — diagnóstico taller + test ride QC */
+
+.bici-dx__block {
+  padding: 16px !important;
+}
+
+.bici-dx__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.bici-dx__eyebrow {
+  margin: 0;
+}
+
+.bici-dx__title {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.bici-dx__hint {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+.bici-dx__tag {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.bici-dx__tag--ok {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.bici-dx__tag--warn {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.bici-dx__ctx {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+}
+
+.bici-dx__safety {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+.bici-dx__safety-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  cursor: pointer;
+}
+
+.bici-dx__safety-row input {
+  width: 16px;
+  height: 16px;
+  accent-color: #334155;
+}
+
+.bici-dx__alert {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #fecaca;
+  background: linear-gradient(168deg, #fff5f5 0%, #fee2e2 100%);
+  font-size: 12px;
+  color: #991b1b;
+}
+
+.bici-dx__alert strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.bici-dx__templates {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+}
+
+.bici-dx__tpl {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.bici-dx__tpl:hover:not(:disabled) {
+  border-color: #94a3b8;
+  background: #f8fafc;
+}
+
+.bici-dx__tpl--on {
+  border-color: #334155;
+  background: linear-gradient(168deg, #f8fafc 0%, #e2e8f0 100%);
+}
+
+.bici-dx__tpl:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.bici-dx__tpl-ico {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.bici-dx__tpl-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bici-dx__tpl-body strong {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.bici-dx__tpl-body span:last-child {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.bici-dx__findings {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bici-dx__finding {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+}
+
+.bici-dx__finding--on {
+  border-color: #334155;
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.bici-dx__finding:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Test ride QC panel */
+.bici-qc {
+  padding: 16px !important;
+}
+
+.bici-qc__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.bici-qc__eyebrow {
+  margin: 0;
+}
+
+.bici-qc__title {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.bici-qc__badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+}
+
+.bici-qc__hint {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+.bici-qc__check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.bici-qc__check input {
+  width: 16px;
+  height: 16px;
+  accent-color: #334155;
+}
+
+.bici-qc__check--done {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #bbf7d0;
+  background: #f0fdf4;
+}
+
+.bici-qc__stamp {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  color: #166534;
+}
+
+.prod-hero__alert--testride {
+  border-color: #c4b5fd;
+  background: linear-gradient(168deg, #f5f3ff 0%, #ede9fe 100%);
+}
+
+.prod-hero__alert--testride .prod-hero__alert-text {
+  color: #5b21b6;
+}
+
+.prod-hero__alert--testride .prod-hero__alert-money {
+  color: #6d28d9;
+}

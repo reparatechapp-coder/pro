@@ -1,0 +1,133 @@
+.team-users__quota {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.team-users__quota-item strong {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.team-users__form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.team-users__hint {
+  margin: 0 0 16px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #64748b;
+}
+
+.team-users__list-title {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.team-users__list {
+  margin-top: 12px;
+}
+
+.team-users__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+  margin-bottom: 8px;
+}
+
+.team-users__row--pending {
+  background: #f8fafc;
+}
+
+.team-users__row-main {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.team-users__row-name {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.team-users__row-email,
+.team-users__code {
+  display: block;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.team-users__code {
+  margin-top: 2px;
+  font-family: ui-monospace, monospace;
+  font-weight: 700;
+  color: #4338ca;
+}
+
+.team-users__row-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.team-users__role {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.team-users__role--owner {
+  background: linear-gradient(165deg, #ecfdf5 0%, #d1fae5 100%);
+  color: #047857;
+  border: 1px solid #86efac;
+}
+
+.team-users__role--admin {
+  background: linear-gradient(165deg, #eef2ff 0%, #e0e7ff 100%);
+  color: #4338ca;
+  border: 1px solid #a5b4fc;
+}
+
+.team-users__role--worker {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.team-users__revoke {
+  border: none;
+  background: transparent;
+  color: #b91c1c;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.team-users__revoke:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,340 @@
+/* Cabecera compacta — workspace de orden (sin banner decorativo) */
+
+.rt-ord-top {
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+html.dark .rt-ord-top {
+  border-color: #334155;
+  background: #0f1626;
+}
+
+.rt-ord-top__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  padding: 0.5rem 0.625rem;
+  border-bottom: 1px solid #f1f5f9;
+  background: linear-gradient(180deg, #fafbfc 0%, #ffffff 100%);
+}
+
+html.dark .rt-ord-top__meta {
+  border-bottom-color: #1e293b;
+  background: linear-gradient(180deg, #1a2332 0%, #0f1626 100%);
+}
+
+.rt-ord-top__id {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  min-width: 0;
+}
+
+.rt-ord-top__hash {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.rt-ord-top__num {
+  font-family: ui-monospace, monospace;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+html.dark .rt-ord-top__num {
+  color: #f1f5f9;
+}
+
+.rt-ord-top__sector {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.12rem 0.4rem;
+  border-radius: 0.375rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+}
+
+html.dark .rt-ord-top__sector {
+  color: #cbd5e1;
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.rt-ord-top__sector-name {
+  max-width: 7rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rt-ord-top__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.375rem;
+}
+
+/* Cronómetro mini en la barra */
+.rt-ord-top__timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.375rem;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #0f172a;
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+}
+
+.rt-ord-top__timer--live {
+  color: #fff;
+  background: #4f46e5;
+  border-color: #4338ca;
+}
+
+.rt-ord-top__timer--warn {
+  background: #f59e0b;
+  border-color: #d97706;
+}
+
+.rt-ord-top__timer--bad {
+  background: #e11d48;
+  border-color: #be123c;
+}
+
+/* Toggle Rápida / Completa — bloque Orden de servicio */
+.rt-ord-ingreso {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 0.15rem;
+  border-radius: 0.5rem;
+  background: #e2e8f0;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+html.dark .rt-ord-ingreso {
+  background: #334155;
+}
+
+.rt-ord-ingreso__btn {
+  border: none;
+  border-radius: 0.375rem;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #64748b;
+  background: transparent;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.rt-ord-ingreso__btn--on {
+  color: #312e81;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+.rt-ord-ingreso__btn--on.rt-ord-ingreso__btn--warm {
+  color: #b45309;
+}
+
+html.dark .rt-ord-ingreso__btn--on {
+  background: #1e293b;
+  color: #c7d2fe;
+}
+
+.rt-ord-svc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+html.dark .rt-ord-svc-head {
+  border-bottom-color: #1e293b;
+}
+
+.rt-ord-svc-head__left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem 0.875rem;
+  min-width: 0;
+}
+
+.rt-ord-svc-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rt-ord-top__flow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 0.375rem;
+  border: 1px solid #c7d2fe;
+  background: #eef2ff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #4338ca;
+  cursor: pointer;
+}
+
+.rt-ord-top__flow-btn--open .rt-ord-top__flow-chev {
+  transform: rotate(180deg);
+}
+
+.rt-ord-top__flow-val {
+  max-width: 6rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rt-ord-top__flow-chev {
+  font-size: 0.5rem;
+  transition: transform 0.15s;
+}
+
+html.dark .rt-ord-top__flow-btn {
+  background: rgba(99, 102, 241, 0.15);
+  border-color: #4f46e5;
+  color: #c7d2fe;
+}
+
+/* Pasos — una fila, número + texto horizontal */
+.rt-ord-top__nav {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 0.2rem 0.35rem;
+  background: #f8fafc;
+}
+
+.rt-ord-top__nav::-webkit-scrollbar {
+  display: none;
+}
+
+html.dark .rt-ord-top__nav {
+  background: #0c1220;
+}
+
+.rt-ord-top__step {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.45rem;
+  border: none;
+  border-radius: 0.375rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #64748b;
+  background: transparent;
+  white-space: nowrap;
+  transition: background 0.12s, color 0.12s;
+}
+
+.rt-ord-top__step:hover {
+  color: #334155;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.rt-ord-top__step--on {
+  color: #312e81;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(79, 70, 229, 0.15);
+}
+
+html.dark .rt-ord-top__step--on {
+  color: #e0e7ff;
+  background: #1e293b;
+}
+
+.rt-ord-top__step-n {
+  display: inline-flex;
+  height: 1rem;
+  min-width: 1rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.25rem;
+  font-size: 0.5625rem;
+  font-weight: 800;
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.rt-ord-top__step--on .rt-ord-top__step-n {
+  background: #4f46e5;
+  color: #fff;
+}
+
+.rt-ord-top__step-t {
+  letter-spacing: -0.02em;
+}
+
+.rt-ord-top__ctx {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  margin: 0;
+  padding: 0.25rem 0.625rem 0.35rem;
+  font-size: 0.625rem;
+  color: #94a3b8;
+  border-top: 1px solid #f1f5f9;
+}
+
+html.dark .rt-ord-top__ctx {
+  border-top-color: #1e293b;
+}
+
+.rt-ord-top__ctx-k {
+  font-weight: 800;
+  color: #64748b;
+}
+
+html.dark .rt-ord-top__ctx-k {
+  color: #94a3b8;
+}
+
+.rt-ord-top__ctx-d {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rt-ord-top__ctx-id {
+  font-family: ui-monospace, monospace;
+  font-weight: 600;
+}

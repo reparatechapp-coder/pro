@@ -1,0 +1,33 @@
+/* Safe area — web + Capacitor (Android inyecta --safe-area-inset-* vía SystemBars) */
+:root {
+  --rt-safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --rt-safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --rt-safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+  --rt-safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+}
+
+/* Barra superior móvil: empujar logo/controles bajo la status bar */
+@media (max-width: 767px) {
+  .hdr-bar-mobile {
+    padding-top: var(--rt-safe-top);
+    height: auto;
+    min-height: calc(48px + var(--rt-safe-top));
+    box-sizing: border-box;
+  }
+
+  .hdr-nav-shell--mobile {
+    padding-left: max(12px, var(--rt-safe-left));
+    padding-right: max(12px, var(--rt-safe-right));
+  }
+}
+
+/* APK: fallback 28px si el WebView aún no inyectó insets */
+html.rt-native .hdr-bar-mobile {
+  padding-top: max(28px, var(--rt-safe-top));
+  min-height: calc(48px + max(28px, var(--rt-safe-top)));
+}
+
+html.rt-native .hdr-nav-shell--mobile {
+  padding-left: max(12px, var(--rt-safe-left));
+  padding-right: max(12px, var(--rt-safe-right));
+}

@@ -1,0 +1,311 @@
+/**
+ * Fondos de escena por módulo — ReparaTech PRO
+ * Cada variante: gradiente de marca + rejilla técnica + motivo SVG (taller / circuito).
+ */
+
+/* Rejilla tipo placa de circuito (marca ReparaTech) */
+.rt-section-banner__scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    linear-gradient(rgba(79, 70, 229, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79, 70, 229, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+  mask-image: linear-gradient(105deg, black 0%, black 45%, transparent 92%);
+  -webkit-mask-image: linear-gradient(105deg, black 0%, black 45%, transparent 92%);
+}
+
+html.dark .rt-section-banner__scene {
+  opacity: 0.35;
+  background-image:
+    linear-gradient(rgba(129, 140, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(129, 140, 248, 0.06) 1px, transparent 1px);
+}
+
+/* Motivo icónico grande — identidad por módulo */
+.rt-section-banner__motif {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  z-index: 1;
+  width: 4.5rem;
+  height: 4.5rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: 0.14;
+}
+
+html.dark .rt-section-banner__motif {
+  opacity: 0.22;
+}
+
+@media (min-width: 768px) {
+  .rt-section-banner__motif {
+    right: 1.25rem;
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+}
+
+/* ═══ TABLERO — flujo operativo (verde/teal) ═══ */
+.rt-section-banner--tablero {
+  --banner-accent: #047857;
+  --banner-accent-2: #0e7490;
+  --banner-tint: rgba(5, 150, 105, 0.12);
+  background:
+    radial-gradient(ellipse 85% 140% at 100% 0%, rgba(16, 185, 129, 0.28), transparent 52%),
+    radial-gradient(ellipse 60% 100% at 0% 100%, rgba(14, 165, 233, 0.12), transparent 48%),
+    linear-gradient(125deg, #ecfdf5 0%, #f0fdfa 38%, #f8fafc 100%);
+  border-color: rgba(16, 185, 129, 0.22);
+}
+
+html.dark .rt-section-banner--tablero {
+  --banner-tint: rgba(16, 185, 129, 0.18);
+  background:
+    radial-gradient(ellipse 90% 120% at 100% 20%, rgba(16, 185, 129, 0.32), transparent 55%),
+    radial-gradient(ellipse 50% 80% at 0% 90%, rgba(14, 165, 233, 0.15), transparent 50%),
+    linear-gradient(125deg, #022c22 0%, #0b1120 48%, #0f172a 100%);
+  border-color: rgba(16, 185, 129, 0.28);
+}
+
+.rt-section-banner--tablero .rt-section-banner__motif {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect x='8' y='12' width='14' height='40' rx='3' stroke='%23047857' stroke-width='2'/%3E%3Crect x='25' y='20' width='14' height='32' rx='3' stroke='%23047857' stroke-width='2'/%3E%3Crect x='42' y='8' width='14' height='44' rx='3' stroke='%230e7490' stroke-width='2'/%3E%3Cpath d='M15 24h4M32 32h4M49 20h4' stroke='%23047857' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* ═══ PANEL — ejecutivo (índigo marca) ═══ */
+.rt-section-banner--panel {
+  --banner-accent: #4338ca;
+  --banner-accent-2: #6366f1;
+  --banner-tint: rgba(79, 70, 229, 0.1);
+  background:
+    radial-gradient(ellipse 100% 120% at 100% 0%, rgba(99, 102, 241, 0.32), transparent 50%),
+    radial-gradient(circle at 8% 80%, rgba(124, 58, 237, 0.1), transparent 42%),
+    linear-gradient(125deg, #eef2ff 0%, #f5f3ff 42%, #f8fafc 100%);
+  border-color: rgba(99, 102, 241, 0.22);
+}
+
+html.dark .rt-section-banner--panel {
+  --banner-tint: rgba(99, 102, 241, 0.2);
+  background:
+    radial-gradient(ellipse 95% 110% at 100% 15%, rgba(99, 102, 241, 0.38), transparent 52%),
+    radial-gradient(circle at 5% 85%, rgba(124, 58, 237, 0.18), transparent 45%),
+    linear-gradient(125deg, #1e1b4b 0%, #0b1120 50%, #0f172a 100%);
+  border-color: rgba(129, 140, 248, 0.3);
+}
+
+.rt-section-banner--panel .rt-section-banner__motif {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Cpath d='M10 44V20l22-10 22 10v24L32 54 10 44z' stroke='%234338ca' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M32 34v20M10 44l22-10 22 10M32 24V10' stroke='%236366f1' stroke-width='2'/%3E%3Ccircle cx='32' cy='30' r='5' stroke='%234338ca' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+/* ═══ ÓRDENES — base de datos / expedientes ═══ */
+.rt-section-banner--ordenes {
+  --banner-accent: #1d4ed8;
+  --banner-accent-2: #4f46e5;
+  --banner-tint: rgba(37, 99, 235, 0.1);
+  background:
+    radial-gradient(ellipse 90% 130% at 100% 50%, rgba(59, 130, 246, 0.26), transparent 55%),
+    linear-gradient(125deg, #eff6ff 0%, #eef2ff 45%, #f8fafc 100%);
+  border-color: rgba(59, 130, 246, 0.22);
+}
+
+html.dark .rt-section-banner--ordenes {
+  --banner-tint: rgba(59, 130, 246, 0.18);
+  background:
+    radial-gradient(ellipse 85% 110% at 100% 40%, rgba(59, 130, 246, 0.35), transparent 52%),
+    linear-gradient(125deg, #172554 0%, #0b1120 52%, #0f172a 100%);
+  border-color: rgba(96, 165, 250, 0.28);
+}
+
+.rt-section-banner--ordenes .rt-section-banner__motif {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect x='14' y='8' width='36' height='48' rx='4' stroke='%231d4ed8' stroke-width='2'/%3E%3Cpath d='M22 20h20M22 28h20M22 36h12' stroke='%234f46e5' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='44' r='10' stroke='%231d4ed8' stroke-width='2'/%3E%3Cpath d='M40 44l3 3 6-6' stroke='%234f46e5' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* ═══ MÉTRICAS — validación / KPI ═══ */
+.rt-section-banner--metricas {
+  --banner-accent: #6d28d9;
+  --banner-accent-2: #0d9488;
+  --banner-tint: rgba(124, 58, 237, 0.1);
+  background:
+    radial-gradient(ellipse 80% 100% at 100% 0%, rgba(139, 92, 246, 0.28), transparent 50%),
+    radial-gradient(circle at 0% 100%, rgba(13, 148, 136, 0.12), transparent 45%),
+    linear-gradient(125deg, #f5f3ff 0%, #f0fdfa 40%, #f8fafc 100%);
+  border-color: rgba(139, 92, 246, 0.22);
+}
+
+html.dark .rt-section-banner--metricas {
+  --banner-tint: rgba(167, 139, 250, 0.18);
+  background:
+    radial-gradient(ellipse 90% 110% at 100% 20%, rgba(139, 92, 246, 0.34), transparent 52%),
+    radial-gradient(circle at 0% 90%, rgba(13, 148, 136, 0.2), transparent 48%),
+    linear-gradient(125deg, #2e1065 0%, #0b1120 50%, #0f172a 100%);
+  border-color: rgba(167, 139, 250, 0.28);
+}
+
+.rt-section-banner--metricas .rt-section-banner__motif {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Cpath d='M10 48V16M10 48h44' stroke='%236d28d9' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M18 40l10-14 10 8 14-20' stroke='%230d9488' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='18' r='6' stroke='%236d28d9' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+/* ═══ TALLER — configuración / engranaje ═══ */
+.rt-section-banner--taller {
+  --banner-accent: #b45309;
+  --banner-accent-2: #4f46e5;
+  --banner-tint: rgba(217, 119, 6, 0.12);
+  background:
+    radial-gradient(ellipse 85% 120% at 100% 30%, rgba(245, 158, 11, 0.28), transparent 52%),
+    radial-gradient(circle at 0% 70%, rgba(79, 70, 229, 0.08), transparent 42%),
+    linear-gradient(125deg, #fffbeb 0%, #fef3c7 35%, #f8fafc 100%);
+  border-color: rgba(245, 158, 11, 0.28);
+}
+
+html.dark .rt-section-banner--taller {
+  --banner-tint: rgba(245, 158, 11, 0.18);
+  background:
+    radial-gradient(ellipse 90% 110% at 100% 25%, rgba(245, 158, 11, 0.32), transparent 55%),
+    radial-gradient(circle at 5% 75%, rgba(99, 102, 241, 0.15), transparent 45%),
+    linear-gradient(125deg, #451a03 0%, #0b1120 50%, #0f172a 100%);
+  border-color: rgba(251, 191, 36, 0.28);
+}
+
+.rt-section-banner--taller .rt-section-banner__motif {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Ccircle cx='32' cy='32' r='10' stroke='%23b45309' stroke-width='2'/%3E%3Cpath d='M32 8v8M32 48v8M8 32h8M48 32h8M14 14l6 6M44 44l6 6M14 50l6-6M44 20l6-6' stroke='%234f46e5' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M28 32h8M32 28v8' stroke='%23b45309' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* ═══ RECEPCIÓN — mostrador / escudo ═══ */
+.rt-section-banner--recepcion {
+  --banner-accent: #4338ca;
+  --banner-accent-2: #0369a1;
+  --banner-tint: rgba(79, 70, 229, 0.1);
+  background:
+    radial-gradient(ellipse 95% 130% at 100% 0%, rgba(79, 70, 229, 0.3), transparent 52%),
+    radial-gradient(ellipse 50% 80% at 0% 100%, rgba(2, 132, 199, 0.14), transparent 48%),
+    linear-gradient(125deg, #eef2ff 0%, #e0f2fe 42%, #f8fafc 100%);
+  border-color: rgba(79, 70, 229, 0.24);
+}
+
+html.dark .rt-section-banner--recepcion {
+  --banner-tint: rgba(129, 140, 248, 0.18);
+  background:
+    radial-gradient(ellipse 100% 120% at 100% 10%, rgba(99, 102, 241, 0.38), transparent 55%),
+    radial-gradient(ellipse 55% 70% at 0% 95%, rgba(2, 132, 199, 0.22), transparent 50%),
+    linear-gradient(125deg, #1e1b4b 0%, #0b1120 48%, #0f172a 100%);
+  border-color: rgba(129, 140, 248, 0.3);
+}
+
+.rt-section-banner--recepcion .rt-section-banner__motif {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Cpath d='M32 8L52 18v14c0 14-9 24-20 28-11-4-20-14-20-28V18L32 8z' stroke='%234338ca' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M24 32l6 6 12-14' stroke='%230369a1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* ═══ INVENTARIO — repuestos / cajas ═══ */
+.rt-section-banner--inventario {
+  --banner-accent: #047857;
+  --banner-accent-2: #15803d;
+  --banner-tint: rgba(5, 150, 105, 0.1);
+  background:
+    radial-gradient(ellipse 90% 120% at 100% 50%, rgba(16, 185, 129, 0.26), transparent 54%),
+    linear-gradient(125deg, #ecfdf5 0%, #dcfce7 42%, #f8fafc 100%);
+  border-color: rgba(16, 185, 129, 0.22);
+}
+
+html.dark .rt-section-banner--inventario {
+  --banner-tint: rgba(52, 211, 153, 0.16);
+  background:
+    radial-gradient(ellipse 85% 110% at 100% 45%, rgba(16, 185, 129, 0.34), transparent 52%),
+    linear-gradient(125deg, #052e16 0%, #0b1120 52%, #0f172a 100%);
+  border-color: rgba(52, 211, 153, 0.28);
+}
+
+.rt-section-banner--inventario .rt-section-banner__motif {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Cpath d='M12 24l20-10 20 10v28l-20 10-20-10V24z' stroke='%23047857' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M32 14v20M12 24l20 10 20-10' stroke='%2315803d' stroke-width='2'/%3E%3Cpath d='M22 38h8M34 34h8' stroke='%23047857' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* ═══ DINERO — finanzas / taller ═══ */
+.rt-section-banner--dinero {
+  --banner-accent: #a16207;
+  --banner-accent-2: #c2410c;
+  --banner-tint: rgba(202, 138, 4, 0.12);
+  background:
+    radial-gradient(ellipse 90% 130% at 100% 20%, rgba(234, 179, 8, 0.3), transparent 52%),
+    radial-gradient(circle at 0% 80%, rgba(234, 88, 12, 0.1), transparent 45%),
+    linear-gradient(125deg, #fffbeb 0%, #ffedd5 40%, #f8fafc 100%);
+  border-color: rgba(234, 179, 8, 0.28);
+}
+
+html.dark .rt-section-banner--dinero {
+  --banner-tint: rgba(251, 191, 36, 0.16);
+  background:
+    radial-gradient(ellipse 95% 115% at 100% 25%, rgba(234, 179, 8, 0.34), transparent 55%),
+    radial-gradient(circle at 5% 85%, rgba(234, 88, 12, 0.18), transparent 48%),
+    linear-gradient(125deg, #422006 0%, #0b1120 50%, #0f172a 100%);
+  border-color: rgba(251, 191, 36, 0.28);
+}
+
+.rt-section-banner--dinero .rt-section-banner__motif {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect x='10' y='16' width='44' height='32' rx='4' stroke='%23a16207' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' stroke='%23c2410c' stroke-width='2'/%3E%3Cpath d='M32 27v10M28 32h8' stroke='%23a16207' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M14 24h6M44 24h6' stroke='%23c2410c' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* ═══ CLIENTES — CRM / red ═══ */
+.rt-section-banner--clientes {
+  --banner-accent: #0369a1;
+  --banner-accent-2: #4338ca;
+  --banner-tint: rgba(2, 132, 199, 0.1);
+  background:
+    radial-gradient(ellipse 90% 120% at 100% 0%, rgba(14, 165, 233, 0.28), transparent 52%),
+    radial-gradient(circle at 0% 100%, rgba(79, 70, 229, 0.1), transparent 45%),
+    linear-gradient(125deg, #e0f2fe 0%, #eef2ff 42%, #f8fafc 100%);
+  border-color: rgba(14, 165, 233, 0.24);
+}
+
+html.dark .rt-section-banner--clientes {
+  --banner-tint: rgba(56, 189, 248, 0.16);
+  background:
+    radial-gradient(ellipse 95% 110% at 100% 15%, rgba(14, 165, 233, 0.34), transparent 54%),
+    radial-gradient(circle at 0% 90%, rgba(99, 102, 241, 0.2), transparent 48%),
+    linear-gradient(125deg, #0c4a6e 0%, #0b1120 50%, #0f172a 100%);
+  border-color: rgba(56, 189, 248, 0.28);
+}
+
+.rt-section-banner--clientes .rt-section-banner__motif {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Ccircle cx='24' cy='22' r='8' stroke='%230369a1' stroke-width='2'/%3E%3Ccircle cx='44' cy='26' r='6' stroke='%234338ca' stroke-width='2'/%3E%3Cpath d='M10 50c0-8 6-14 14-14s14 6 14 14M36 50c0-6 4-10 10-10' stroke='%230369a1' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M44 38v4M40 42h8' stroke='%234338ca' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* ═══ ACTIVOS — equipos / chip ═══ */
+.rt-section-banner--activos {
+  --banner-accent: #4338ca;
+  --banner-accent-2: #0284c7;
+  --banner-tint: rgba(99, 102, 241, 0.1);
+  background:
+    radial-gradient(ellipse 90% 125% at 100% 50%, rgba(99, 102, 241, 0.28), transparent 54%),
+    linear-gradient(125deg, #eef2ff 0%, #e0f2fe 45%, #f8fafc 100%);
+  border-color: rgba(99, 102, 241, 0.22);
+}
+
+html.dark .rt-section-banner--activos {
+  --banner-tint: rgba(129, 140, 248, 0.18);
+  background:
+    radial-gradient(ellipse 88% 110% at 100% 42%, rgba(99, 102, 241, 0.36), transparent 52%),
+    linear-gradient(125deg, #1e1b4b 0%, #0b1120 52%, #0f172a 100%);
+  border-color: rgba(129, 140, 248, 0.28);
+}
+
+.rt-section-banner--activos .rt-section-banner__motif {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect x='16' y='12' width='32' height='40' rx='4' stroke='%234338ca' stroke-width='2'/%3E%3Crect x='22' y='18' width='20' height='14' rx='2' stroke='%230284c7' stroke-width='2'/%3E%3Cpath d='M26 40h12M26 46h8' stroke='%234338ca' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='40' cy='44' r='3' fill='%230284c7' fill-opacity='0.3'/%3E%3C/svg%3E");
+}
+
+/* Reserva espacio a la derecha para que el texto no choque con el motivo */
+@media (min-width: 640px) {
+  .rt-section-banner__body {
+    padding-right: 5.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .rt-section-banner__body {
+    padding-right: 6.75rem;
+  }
+}
